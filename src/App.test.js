@@ -1,8 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen, fireEvent } from "@testing-library/react";
+import App from "../App";
 
-test('renders learn react link', () => {
+test("renders Weather App title", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const title = screen.getByText(/Weather App/i);
+  expect(title).toBeInTheDocument();
+});
+
+test("search input works", () => {
+  render(<App />);
+  const input = screen.getByPlaceholderText(/Enter city name/i);
+  fireEvent.change(input, { target: { value: "London" } });
+  expect(input.value).toBe("London");
 });
